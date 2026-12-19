@@ -1,0 +1,234 @@
+{
+  "enabled": {
+    "description": "启用合并转发读取工具",
+    "type": "bool",
+    "default": true
+  },
+  "private_enable": {
+    "description": "允许私聊使用",
+    "type": "bool",
+    "default": true
+  },
+  "group_whitelist": {
+    "description": "群聊白名单",
+    "type": "list",
+    "default": [],
+    "hint": "留空表示所有群生效；填写群号后仅这些群缓存/读取转发"
+  },
+  "group_blacklist": {
+    "description": "群聊黑名单",
+    "type": "list",
+    "default": [],
+    "hint": "这些群的转发不会被缓存或读取"
+  },
+  "user_blacklist": {
+    "description": "用户黑名单",
+    "type": "list",
+    "default": [],
+    "hint": "这些用户触发的读取请求会被拒绝"
+  },
+  "cache_ttl_seconds": {
+    "description": "最近转发缓存有效期（秒）",
+    "type": "int",
+    "default": 1800,
+    "slider": {
+      "min": 60,
+      "max": 86400,
+      "step": 60
+    },
+    "hint": "转发后在这段时间内，LLM 工具仍可按“最近记录”读取"
+  },
+  "max_cached_forwards": {
+    "description": "最多缓存多少条最近转发",
+    "type": "int",
+    "default": 5,
+    "slider": {
+      "min": 1,
+      "max": 20,
+      "step": 1
+    }
+  },
+  "keyword_search_limit": {
+    "description": "关键词搜索最多读取几条最近转发",
+    "type": "int",
+    "default": 5,
+    "slider": {
+      "min": 1,
+      "max": 20,
+      "step": 1
+    },
+    "hint": "search_forwarded_chat 会按最近顺序读取，命中即返回"
+  },
+  "history_enable": {
+    "description": "启用群历史转发查询",
+    "type": "bool",
+    "default": true,
+    "hint": "允许 LLM 通过 search_group_forwards 回查群历史消息中的转发卡片"
+  },
+  "history_max_messages": {
+    "description": "历史查询最多读取多少条群消息",
+    "type": "int",
+    "default": 200,
+    "slider": {
+      "min": 50,
+      "max": 200,
+      "step": 50
+    },
+    "hint": "从最新消息向前读取，用于找出其中的转发卡片"
+  },
+  "history_max_scan": {
+    "description": "最多检查多少条历史转发卡片",
+    "type": "int",
+    "default": 30,
+    "slider": {
+      "min": 1,
+      "max": 200,
+      "step": 1
+    }
+  },
+  "history_max_forwards": {
+    "description": "一次历史查询最多展开并返回几条转发",
+    "type": "int",
+    "default": 8,
+    "slider": {
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "hint": "每条转发都会调用 get_forward_msg，过大可能较慢"
+  },
+  "history_max_chars": {
+    "description": "历史转发返回给 LLM 的最大总字符数",
+    "type": "int",
+    "default": 12000,
+    "slider": {
+      "min": 1000,
+      "max": 50000,
+      "step": 1000
+    }
+  },
+  "max_nested_depth": {
+    "description": "嵌套转发最大展开层数",
+    "type": "int",
+    "default": 50,
+    "slider": {
+      "min": 1,
+      "max": 200,
+      "step": 1
+    },
+    "hint": "嵌套转发会递归读取；默认 50 层，正常聊天记录足够，同时防止异常数据无限递归"
+  },
+  "max_nested_fetches": {
+    "description": "一次读取最多拉取多少个转发接口",
+    "type": "int",
+    "default": 100,
+    "slider": {
+      "min": 1,
+      "max": 500,
+      "step": 1
+    },
+    "hint": "包含嵌套转发在内的总接口调用上限，防止超大转发树拖垮机器人"
+  },
+  "tool_max_messages": {
+    "description": "返回给 LLM 的最大消息条数",
+    "type": "int",
+    "default": 50,
+    "slider": {
+      "min": 1,
+      "max": 200,
+      "step": 1
+    },
+    "hint": "超过会截断，避免一次工具返回内容过长"
+  },
+  "tool_max_chars": {
+    "description": "返回给 LLM 的最大字符数",
+    "type": "int",
+    "default": 6000,
+    "slider": {
+      "min": 500,
+      "max": 20000,
+      "step": 500
+    }
+  },
+  "tool_max_images": {
+    "description": "一次最多返回给 LLM 几张图片",
+    "type": "int",
+    "default": 4,
+    "slider": {
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "hint": "0 表示不返回图片；需要当前模型支持图片输入"
+  },
+  "image_max_bytes": {
+    "description": "单张图片最大字节数",
+    "type": "int",
+    "default": 5000000,
+    "slider": {
+      "min": 100000,
+      "max": 20000000,
+      "step": 100000
+    },
+    "hint": "超过的图片会跳过，只保留文字占位符"
+  },
+  "show_sender": {
+    "description": "返回内容中显示发送者昵称",
+    "type": "bool",
+    "default": true
+  },
+  "show_index": {
+    "description": "返回内容中显示消息序号",
+    "type": "bool",
+    "default": true
+  },
+  "show_time": {
+    "description": "返回内容中显示消息时间",
+    "type": "bool",
+    "default": false
+  },
+  "forward_timeout_seconds": {
+    "description": "读取转发接口超时（秒）",
+    "type": "int",
+    "default": 10,
+    "slider": {
+      "min": 1,
+      "max": 60,
+      "step": 1
+    }
+  },
+  "title_template": {
+    "description": "工具返回内容的标题",
+    "type": "text",
+    "default": "合并转发内容（共 {total} 条）",
+    "hint": "支持 {total} {shown} 占位符；留空不显示标题"
+  },
+  "truncated_text": {
+    "description": "条数截断提示",
+    "type": "text",
+    "default": "… 共 {total} 条，仅显示前 {shown} 条",
+    "hint": "支持 {total} {shown} {max}"
+  },
+  "empty_message_text": {
+    "description": "空消息占位符",
+    "type": "string",
+    "default": "（空消息）"
+  },
+  "no_record_reply": {
+    "description": "没有可读取转发时返回给 LLM 的提示",
+    "type": "text",
+    "default": "当前上下文没有可读取的合并转发记录。",
+    "hint": "工具无法找到当前引用/最近转发时使用"
+  },
+  "no_content_reply": {
+    "description": "转发没有可显示内容时返回给 LLM 的提示",
+    "type": "text",
+    "default": "该转发记录中没有可显示的文本内容。"
+  },
+  "error_reply": {
+    "description": "读取失败时返回给 LLM 的提示",
+    "type": "text",
+    "default": "读取合并转发失败：{error}",
+    "hint": "支持 {error} 占位符"
+  }
+}

@@ -1,0 +1,27 @@
+name: astrbot_plugin_forward_reader
+display_name: 合并转发读取（LLM 工具）
+short_desc: 让 LLM 读取 QQ 合并转发正文、嵌套记录与群历史转发；仅工具调用，无聊天指令。
+desc: |
+  让 LLM 读取 QQ 合并转发聊天记录正文的工具插件，不注册聊天指令，也不会主动发送消息。
+
+  支持读取当前消息/引用中的转发、最近缓存、群历史转发（按天数、发送者、关键词筛选），
+  递归展开嵌套转发，并把转发中的图片作为图片内容交给支持视觉的模型。
+
+  仅支持 aiocqhttp；需要 OneBot 客户端支持 get_forward_msg 与 get_group_msg_history；
+  模型需支持 function calling，图片识别需模型支持图片输入。
+author: BYGLY
+version: 2.3.1
+repo: https://github.com/BYGLY/astrbot_plugin_forward_reader
+astrbot_version: ">=4.30.0,<5"
+category: ai_context
+support_platforms:
+  - aiocqhttp
+tags:
+  - qq
+  - forward
+  - merged-forward
+  - chat-record
+  - llm-tool
+  - onebot
+  - vision
+  - history
